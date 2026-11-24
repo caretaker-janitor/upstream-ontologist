@@ -646,8 +646,9 @@ fn skip_paragraph_block(para: &Node) -> (bool, Vec<UpstreamDatumWithMetadata>) {
                         });
                     }
                     "Gitter" => {
-                        if let Some(href) = child.attr("href") {
-                            let parsed_url = Url::parse(href).unwrap();
+                        if let Some(parsed_url) =
+                            child.attr("href").and_then(|href| Url::parse(href).ok())
+                        {
                             extra_metadata.push(UpstreamDatumWithMetadata {
                                 datum: UpstreamDatum::Repository(format!(
                                     "https://github.com/{}",
@@ -659,8 +660,9 @@ fn skip_paragraph_block(para: &Node) -> (bool, Vec<UpstreamDatumWithMetadata>) {
                         }
                     }
                     "Build Status" => {
-                        if let Some(href) = child.attr("href") {
-                            let parsed_url = Url::parse(href).unwrap();
+                        if let Some(parsed_url) =
+                            child.attr("href").and_then(|href| Url::parse(href).ok())
+                        {
                             if parsed_url.host_str() == Some("travis-ci.org") {
                                 extra_metadata.push(UpstreamDatumWithMetadata {
                                     datum: UpstreamDatum::Repository(format!(
@@ -1304,6 +1306,23 @@ This is a test of RST to HTML conversion."#;
         super::extract_paragraphs(root(&fragment).children(), &mut paragraphs, &mut vec![]);
 
         assert_eq!(paragraphs, vec!["Some text\n", "Some more text\n"]);
+    }
+
+    #[test]
+    fn test_badge_with_relative_link() {
+        let (description, metadata) = super::description_from_readme_md(
+            "![Build Status](ci.svg) [CI](docs/ci.html)\n\n![Gitter](chat.svg) [Chat](docs/chat.html)\n\nA tool that does things.\n",
+        )
+        .unwrap();
+        assert!(
+            description
+                .as_deref()
+                .unwrap()
+                .ends_with("\n\nA tool that does things.\n"),
+            "{:?}",
+            description
+        );
+        assert_eq!(metadata, vec![]);
     }
 
     #[test]
