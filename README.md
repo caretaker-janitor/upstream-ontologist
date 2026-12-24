@@ -32,6 +32,9 @@ Standard fields:
 * ``FAQ``: URL to the FAQ
 * ``Donation``: URL to a donation page
 * ``Funding``: List of sources of funding for the project
+* ``Cite-As``: Recommended way to cite the software (URL or DOI)
+* ``Registry``: List of registries the project is in, with its entry in each
+* ``Webservice``: URL of the live instance of a web service
 
 Extensions for upstream-ontologist, not defined in DEP-12:
 
@@ -46,6 +49,25 @@ Extensions for upstream-ontologist, not defined in DEP-12:
 * ``Author``: List of people who contributed to the project
 * ``Maintainer``: The maintainer of the project
 * ``Homepage``: homepage URL (present in ``debian/control`` in Debian packages)
+* ``Keywords``: List of keywords that describe the project
+* ``Cargo-Crate``: crate name on crates.io
+* ``API-Documentation``: URL to the API documentation
+* ``Go-Import-Path``: Go import path
+* ``Download``: URL to the download page
+* ``MailingList``: URL or e-mail address of the mailing list
+* ``Demo``: URL to a demo instance
+* ``Pecl-Package``: package name on PECL
+* ``Haskell-Package``: package name on Hackage
+* ``Debian-ITP``: number of the Debian ITP (Intent To Package) bug
+* ``BuildSystem``: build system used, e.g. "cmake" or "meson"
+
+Each guessed value has a certainty, which ``guess-upstream-metadata --scan``
+prints next to it:
+
+* ``certain``: the value is known to be right
+* ``confident``: the value is very likely right, but may be wrong
+* ``likely``: the value is probably right
+* ``possible``: the value is a guess
 
 Supported Data Sources
 ----------------------
