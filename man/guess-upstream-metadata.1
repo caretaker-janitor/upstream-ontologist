@@ -1,8 +1,8 @@
-.TH GUESS-UPSTREAM-METADATA 1 'September 2023' 'guess-upstream-metadata 0.1.36' 'User Commands'
+.TH GUESS-UPSTREAM-METADATA 1 'December 2026' 'guess-upstream-metadata 0.3.27' 'User Commands'
 .SH NAME
 guess-upstream-metadata \- guess upstream package metadata
 .SH DESCRIPTION
-guess\-upstream\-metadata [\-h] [\-\-trust] [\-\-disable\-net\-access] [\-\-check] [\-\-consult\-external\-directory] [\-\-version] [path]
+guess\-upstream\-metadata [\-h] [\-\-trust] [\-\-debug] [\-\-trace] [\-\-disable\-net\-access] [\-\-check] [\-\-scan] [\-\-from\-homepage URL] [\-\-from\-repology ID] [\-\-consult\-external\-directory] [\-\-version] [path]
 This tool tries to guess upstream metadata (Homepage, Contact, VCS Repository)
 for an upstream project. It does this by parsing various files in the
 package, and possibly calling out to external services (unless --disable-net-access is specified).
@@ -17,11 +17,26 @@ show this help message and exit
 \fB\-\-trust\fR
 Whether to allow running code from the package.
 .TP
+\fB\-\-debug\fR
+Whether to enable debug logging.
+.TP
+\fB\-\-trace\fR
+Whether to enable trace logging.
+.TP
 \fB\-\-disable\-net\-access\fR
 Do not probe external services.
 .TP
 \fB\-\-check\fR
 Check guessed metadata against external sources.
+.TP
+\fB\-\-scan\fR
+Scan for metadata rather than printing results.
+.TP
+\fB\-\-from\-homepage\fR URL
+Scan specified homepage rather than current directory.
+.TP
+\fB\-\-from\-repology\fR ID
+Find data based on specified repology id.
 .TP
 \fB\-\-consult\-external\-directory\fR
 Pull in external (not maintained by upstream)
